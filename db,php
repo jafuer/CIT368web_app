@@ -1,0 +1,48 @@
+<?php
+
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+class Database{
+
+private $server = "localhost";
+private $user = "james";
+private $password = "root";
+private $schema = "web_app";
+
+private $conn = null;
+
+public function __construct(){
+    $this->conn = mysqli_connect($this->server, $this->user, $this->password, $this->schema);
+
+
+    if(!$this->conn){
+        die("Connection failed" . mysqli_connect_error());
+ 
+        }
+
+}
+        public function login($username, $password){
+            $sql = "SELECT * FROM users WHERE username='".$username."' AND password='".$password."'";
+
+
+            $result = mysqli_query($this->conn, $sql);
+
+            var_dump($result);
+            if(!$result){
+                return false;
+            }
+
+            if(!$result instanceof mysqli_result){
+                return false;
+            }
+
+            if($result->num_rows == 0){
+                return false;
+            }
+            return true;
+        }
+
+
+}
